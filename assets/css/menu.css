@@ -1,0 +1,189 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff8dc;
+}
+
+.header {
+  padding: 1rem;
+  background: #ffd54f;
+  text-align: center;
+}
+
+.header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.search {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.categories {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.categories button {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.menu-item {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 0.5rem;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.info p {
+  margin: 0.25rem 0 0;
+  font-weight: bold;
+  color: #333;
+}
+
+.add-btn {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background: #ffd54f;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #ffd54f;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.75rem 0;
+  border-top: 1px solid #ccc;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Bagian detail menu */
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #FFF8DC; /* Warna kuning lembut */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin: 20px;
+}
+
+.detail img {
+  width: 250px;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.detail h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.detail p {
+  font-size: 16px;
+  margin: 5px 0;
+  text-align: center;
+}
+
+.detail button {
+  padding: 10px 20px;
+  background-color: #FFD700; /* Kuning */
+  border: none;
+  border-radius: 5px;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+.detail button:hover {
+  background-color: #FFC300; /* kuning tua pas hover */
+}
+
+.detail button:first-child {
+  align-self: flex-start;
+  background: none;
+  color: #333;
+  font-size: 18px;
+  padding: 5px 10px;
+}
+
+.detail button:first-child:hover {
+  background: #eee;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.qty-control button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background-color: #FFD700;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty-control span {
+  font-size: 18px;
+  font-weight: bold;
+}

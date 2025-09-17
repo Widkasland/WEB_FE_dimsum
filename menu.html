@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu</title>
+  <link rel="stylesheet" href="assets/css/menu.css" />
+
+  <!-- Panggil menu-data.js dulu -->
+  <script src="assets/js/menu-data.js" defer></script>
+  <!-- Baru panggil Alpine.js -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="menuApp()">
+
+  <div class="header" x-show="!selectedItem">
+    <h1>Menu</h1>
+    <input type="text" class="search" placeholder="Search your favorite food" x-model="search">
+  </div>
+
+  <main class="menu-list" x-show="!selectedItem">
+  <template x-for="(item, index) in filteredMenu" :key="index">
+    <div class="menu-item" @click="selectItem(item)">
+      <img :src="item.img" :alt="item.name">
+      <div class="info">
+        <h3 x-text="item.name"></h3>
+        <p x-text="`Rp ${item.price.toLocaleString()}`"></p>
+      </div>
+    </div>
+  </template>
+</main>
+
+<!-- Detail Section -->
+<section class="detail" x-show="selectedItem">
+  <button @click="selectedItem = null">🔙 Back</button>
+  <img :src="selectedItem.img" :alt="selectedItem.name">
+  <h2 x-text="selectedItem.name"></h2>
+  <p>Isi: <span x-text="selectedItem.description"></span></p>
+  <p>Harga: Rp <span x-text="selectedItem.price.toLocaleString()"></span></p>
+
+  <!-- Tombol untuk atur jumlah -->
+  <div class="qty-control">
+    <button @click="decreaseQty()">−</button>
+    <span x-text="qty"></span>
+    <button @click="increaseQty()">＋</button>
+  </div>
+
+  <button @click="addToCart()">Add to Cart</button>
+</section>
+
+
+
+  <footer class="bottom-nav">
+    <button onclick="window.location.href='index.html'">🏠</button>
+    <button onclick="window.location.href='checkout.html'">🛒</button>
+  </footer>
+
+</body>
+</html>

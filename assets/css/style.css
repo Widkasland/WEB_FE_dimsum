@@ -1,0 +1,53 @@
+/* Mobile-first responsive style */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.main-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.start-button {
+  background-color: #fdd835;
+  color: #333;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+
+.start-button:hover {
+  background-color: #fbc02d;
+}
+
+/* Tambahan untuk layar besar */
+@media (min-width: 768px) {
+  .start-button {
+    width: auto;
+  }
+}

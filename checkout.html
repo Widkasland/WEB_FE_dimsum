@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="assets/css/checkout.css">
+<script src="assets/js/alpine.min.js" defer></script>
+<script src="assets/js/checkout-data.js" defer></script>
+</head>
+<body x-data="checkoutApp()">
+
+  <header class="header">
+    <button onclick="history.back()">←</button>
+    <h1>detail order</h1>
+  </header>
+
+  <main class="order-list">
+    <template x-for="(item, index) in cart" :key="index">
+  <div class="order-item">
+    <img :src="item.img" alt="">
+    <div class="info">
+      <h3 x-text="item.name"></h3>
+      <p x-text="`Rp ${item.price.toLocaleString()}`"></p>
+    </div>
+    <div class="qty">
+      <button @click="decreaseQty(index)">-</button>
+      <span x-text="item.qty"></span>
+      <button @click="increaseQty(index)">+</button>
+    </div>
+  </div>
+</template>
+
+    <div class="promo">
+      <input type="text" placeholder="Apply promo code">
+      <button>→</button>
+    </div>
+
+    <div class="summary">
+      <div><span>subtotal</span><span x-text="`Rp ${subtotal.toLocaleString()}`"></span></div>
+      <div><span>discount</span><span>-</span></div>
+      <div><strong>total</strong><strong x-text="`Rp ${subtotal.toLocaleString()}`"></strong></div>
+    </div>
+
+    <button class="pay-button">make payment</button>
+  </main>
+
+</body>
+</html>
